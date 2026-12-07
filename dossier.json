@@ -1,0 +1,60 @@
+{
+  "title": "Mira and the Storm Lantern — 9 Hotspots, 14 Clues, 3 Puzzles, 1 Lit Lantern",
+  "competition": "best-point-and-click-game-20261206-2000",
+  "genre": "Point-and-click adventure",
+  "oneLine": "A lighthouse keeper's daughter has one stormy night to relight the beacon: find the brass key, open the sea chest, and light the lantern before the ships run out of sea.",
+  "numbers": {
+    "hotspots": 9,
+    "dialogueLines": 22,
+    "clueLines": 14,
+    "inventoryItems": 5,
+    "puzzles": 3,
+    "objectives": 3,
+    "scenes": 1,
+    "shipsWaiting": 3,
+    "screenshots": 4
+  },
+  "hotspots": [
+    "Brass Lantern (the goal: oil it, then spark it)",
+    "Sea Chest (locked; opens with the brass key)",
+    "Portrait of Keeper Elias (clue: his eyes point at the rug)",
+    "Storm Window (three ships waiting for light)",
+    "Bookshelf with logbook (3 written clues in one line)",
+    "Worn Rug (hides the brass key)",
+    "Ship in a Bottle (flavour + backstory)",
+    "Desk Drawer (flavour + world-building)",
+    "Mira, the keeper's daughter (the playable character)"
+  ],
+  "puzzleChain": [
+    "1. Lift the worn rug to reveal the brass key, then take it.",
+    "2. Use the brass key on the sea chest to open it and take the flint striker and spare lens.",
+    "3. Use the oil can on the lantern, then strike the flint on it to light the beacon and win."
+  ],
+  "inventory": [
+    "Oil Can",
+    "Compass",
+    "Brass Key",
+    "Flint",
+    "Spare Lens"
+  ],
+  "dialogueLines": 22,
+  "clueLines": 14,
+  "controls": {
+    "mouse": "Click a hotspot to examine it; click an inventory item, then a hotspot, to use it.",
+    "keyboard": "1-5 select inventory, Tab cycles hotspots, Enter activates, Esc deselects, R restarts, M mutes."
+  },
+  "scoring": "Win screen shows time, steps, and clues found out of 14.",
+  "tech": {
+    "runtime": "Node 22, static files only, zero network requests, zero external assets.",
+    "art": "All scenery painted in code on a single canvas (no copied images).",
+    "sound": "Procedural WebAudio (clicks, unlock, thunder, win chime); no audio files.",
+    "determinism": "Rain and embers use a seeded RNG (mulberry32, seed 20261206)."
+  },
+  "originality": "Original idea, art, names, and dialogue by the author. Not a copy of any commercial game.",
+  "files": {
+    "program": "main.ts (root) — generates game/index.html and dossier.json",
+    "game": "game/index.html — the playable game, opens in desktop Chrome",
+    "screenshots": "screenshots/1-start.jpg, 2-dialogue.jpg, 3-inventory.jpg, 4-win.jpg",
+    "vendor": "vendor/makefun-game.ts — copied from the kit unchanged"
+  }
+}

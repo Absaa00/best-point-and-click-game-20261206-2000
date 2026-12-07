@@ -1,0 +1,7 @@
+# make.fun entry — Mira and the Storm Lantern
+node_modules/
+.bundle/
+*.tar.gz
+*.log
+.DS_Store
+Thumbs.db
