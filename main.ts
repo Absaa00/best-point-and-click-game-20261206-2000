@@ -1,14 +1,26 @@
 // SPDX-License-Identifier: MIT
 // Mira and the Storm Lantern — 9 hotspots, 22 dialogue lines (14 tracked
 // clues), 5 inventory items, 3 puzzles, 1 lit lantern. A complete original
-// adventure game. This program writes the static game files (game/index.html
-// and dossier.json) deterministically: no network, no randomness in output,
-// no external assets. Run: node main.ts
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+// adventure game. This program hands the game in: it copies game/ and
+// screenshots/ beside this file into the output directory and writes
+// dossier.json there with buildDossier, as the kit's starter does.
+// Outputs go to MAKEFUN_OUTPUT_DIR (/output in the grader); the repository
+// beside this file is read-only there, so nothing is written next to it.
+// Deterministic: no network, no randomness in output, no external assets.
+// Run locally: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-game.ts";
+import {
+  DOSSIER_MAX_BYTES,
+  DOSSIER_MAX_IMAGES,
+  DossierError,
+  type DossierCaps,
+} from "./vendor/makefun-game.ts";
 
-const ROOT = dirname(fileURLToPath(import.meta.url));
+const here = fileURLToPath(new URL(".", import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 const GAME_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -848,15 +860,32 @@ const DOSSIER = {
 };
 
 function main(): void {
-  mkdirSync(join(ROOT, "game"), { recursive: true });
-  mkdirSync(join(ROOT, "screenshots"), { recursive: true });
-  writeFileSync(join(ROOT, "game", "index.html"), GAME_HTML, "utf8");
-  writeFileSync(
-    join(ROOT, "dossier.json"),
-    JSON.stringify(DOSSIER, null, 2) + "\n",
-    "utf8",
-  );
-  console.log("wrote game/index.html (" + GAME_HTML.length + " bytes)");
+  mkdirSync(out, { recursive: true });
+  cpSync(join(here, "game"), join(out, "game"), { recursive: true });
+  mkdirSync(join(out, "screenshots"), { recursive: true });
+  if (existsSync(join(here, "screenshots"))) {
+    cpSync(join(here, "screenshots"), join(out, "screenshots"), {
+      recursive: true,
+    });
+  }
+
+  // The scorer's own caps (reference/gate.json), as the kit's starter sets them.
+  const caps: DossierCaps = {
+    text_max_bytes: 163840,
+    screenshots: { max: 4, max_bytes: 262144 },
+    game_max_files: 993,
+    game_max_bytes: 50331648,
+    game_path_max_bytes: 1000,
+  };
+  try {
+    writeFileSync(join(out, "dossier.json"), buildDossier(out, caps));
+  } catch (err) {
+    if (!(err instanceof DossierError)) throw err;
+    console.error(`main.ts: no dossier.json written: ${err.message}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log("wrote game/ and screenshots/ to " + out);
   console.log("wrote dossier.json");
 }
 
